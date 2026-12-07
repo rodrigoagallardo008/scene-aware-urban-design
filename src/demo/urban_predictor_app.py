@@ -1,7 +1,9 @@
+import csv
+from pathlib import Path
+
 import gradio as gr
-import numpy as np
 import torch
-from PIL import Image, ImageDraw
+from PIL import ImageDraw
 from transformers import AutoProcessor, AutoModelForZeroShotObjectDetection
 
 # === Urban object list (excluding building/streetlight) ===
@@ -11,13 +13,20 @@ URBAN_OBJECTS = [
     "balcony", "railing", "statue", "sculpture", "awning", "stairs", "door", "window"
 ]
 
-# === Example co-occurrence matrix (randomized for demo) ===
-# In practice, load this from your computed matrix
-np.random.seed(42)
-co_occurrence_matrix = np.random.rand(len(URBAN_OBJECTS), len(URBAN_OBJECTS))
-np.fill_diagonal(co_occurrence_matrix, 0)
-co_occurrence_matrix /= co_occurrence_matrix.max()
-index_map = {name: i for i, name in enumerate(URBAN_OBJECTS)}
+def load_partners():
+    table = Path(__file__).resolve().parents[2] / "data" / "paper-object-associations.csv"
+    with table.open(encoding="utf-8-sig", newline="") as stream:
+        return {
+            row["Anchor Object"].strip().casefold(): [
+                row[f"Embedding {rank}"].strip()
+                for rank in range(1, 11)
+                if row[f"Embedding {rank}"].strip()
+            ]
+            for row in csv.DictReader(stream)
+        }
+
+
+PARTNERS = load_partners()
 
 # === Load Grounding DINO ===
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -53,7 +62,6 @@ def predict(image):
     draw = ImageDraw.Draw(pil_img)
     largest_area = 0
     prominent_object = None
-    detected_objects = []
 
     for label, box in zip(labels, boxes):
         label = label.lower()
@@ -65,7 +73,6 @@ def predict(image):
         draw.rectangle([x0, y0, x1, y1], outline="red", width=2)
         draw.text((x0, y0 - 10), label, fill="red")
 
-        detected_objects.append(label)
         if area > largest_area:
             largest_area = area
             prominent_object = label
@@ -73,13 +80,13 @@ def predict(image):
     if not prominent_object:
         return pil_img, "No urban objects found."
 
-    # Top 5 co-occurring objects
-    i = index_map[prominent_object]
-    row = co_occurrence_matrix[i]
-    top_indices = np.argsort(row)[::-1][:5]
-    suggestions = [f"({row[j]:.2f}) {URBAN_OBJECTS[j]}" for j in top_indices if row[j] > 0 and URBAN_OBJECTS[j] != prominent_object]
-
-    explanation = f"Prominent object: '{prominent_object}'\nTop 5 likely co-occurring objects:\n" + "\n".join(suggestions)
+    partners = PARTNERS.get(prominent_object, [])[:5]
+    if partners:
+        explanation = "Anchor: {}\nPartners and scores from the study:\n{}".format(
+            prominent_object, "\n".join(partners)
+        )
+    else:
+        explanation = f"Anchor: {prominent_object}\nNo scores for this anchor in the study table."
     return pil_img, explanation
 
 # === Launch Gradio UI ===
@@ -88,10 +95,10 @@ interface = gr.Interface(
     inputs=gr.Image(type="pil", label="Upload Urban Scene Image"),
     outputs=[
         gr.Image(type="pil", label="Detected Objects"),
-        gr.Textbox(label=" Object Recommendations")
+        gr.Textbox(label="Object associations")
     ],
     title="Responsive Urban Field",
-    description="Upload an image to detect urban objects and get context-aware suggestions based on co-occurrence data."
+    description="The largest detected urban object is the anchor. Scores show how often other objects were paired with it in the study."
 )
 
 interface.launch(share=False)
