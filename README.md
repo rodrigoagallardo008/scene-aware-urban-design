@@ -25,7 +25,7 @@ The first three results are window (0.25), tree (0.15), and sign (0.15). Replace
 To run the image demo from this directory, use a fresh Python environment. The first launch downloads the model weights.
 
 ~~~sh
-python -m pip install -r requirements.txt
+python -m pip install -r src/demo/requirements.txt
 python src/demo/urban_predictor_app.py
 ~~~
 
