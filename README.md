@@ -10,6 +10,27 @@ The published Queens example follows a photograph through object detection, sele
 
 [Illustrated project on Rodrigo Gallardo’s portfolio](https://www.rodrigogallardo.com/sceneawareurbandesign)
 
+## Try the paper data
+
+Run this from a terminal with Git and Python 3. The example reads the included CSV using the Python standard library.
+
+~~~sh
+git clone https://github.com/rodrigoagallardo008/scene-aware-urban-design.git
+cd scene-aware-urban-design
+python examples/associations.py bench
+~~~
+
+The first three results are window (0.25), tree (0.15), and sign (0.15). Replace `bench` with `tree` to compare the rankings.
+
+To run the image demo from this directory, use a fresh Python environment. The first launch downloads the model weights.
+
+~~~sh
+python -m pip install -r requirements.txt
+python src/demo/urban_predictor_app.py
+~~~
+
+Open the local address printed by Gradio.
+
 ## Running the archived analysis
 
 Start in the repository root. [The CSV](data/paper-object-associations.csv) can be inspected without installing a model. Its bench row starts with window (0.25), tree (0.15), and sign (0.15).
