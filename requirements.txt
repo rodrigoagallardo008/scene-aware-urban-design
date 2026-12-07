@@ -1,0 +1,15 @@
+cityscapesScripts
+pandas
+numpy
+matplotlib
+seaborn
+networkx
+opencv-python
+pillow
+scikit-learn
+torch
+torchvision
+transformers
+ultralytics
+gradio
+tqdm

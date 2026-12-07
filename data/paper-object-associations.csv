@@ -1,0 +1,19 @@
+Anchor Object,Embedding 1,Embedding 2,Embedding 3,Embedding 4,Embedding 5,Embedding 6,Embedding 7,Embedding 8,Embedding 9,Embedding 10
+bench,window (0.25),tree (0.15),sign (0.15),traffic light (0.08),crosswalk (0.08),sidewalk (0.07),trash can (0.05),curb (0.05),door (0.01),stairs (0.01)
+tree,traffic light (0.13),window (0.11),sidewalk (0.08),door (0.08),planter (0.07),sign (0.07),crosswalk (0.06),trash can (0.05),pole (0.05),bench (0.04)
+planter,tree (0.17),sidewalk (0.13),window (0.09),balcony (0.09),traffic light (0.08),door (0.07),fence (0.05),sign (0.03),crosswalk (0.02),pole (0.02)
+sign,traffic light (0.2),window (0.16),crosswalk (0.12),tree (0.1),sidewalk (0.07),bench (0.06),pole (0.05),door (0.04),trash can (0.04),curb (0.03)
+sidewalk,window (0.19),traffic light (0.13),tree (0.11),planter (0.07),sign (0.07),crosswalk (0.07),door (0.07),stairs (0.05),fence (0.04),pole (0.04)
+curb,window (0.39),sign (0.09),traffic light (0.07),sidewalk (0.07),crosswalk (0.07),bench (0.07),tree (0.05),bicycle (0.04),trash can (0.04),pole (0.04)
+crosswalk,traffic light (0.17),window (0.14),sign (0.14),tree (0.1),sidewalk (0.08),door (0.07),pole (0.05),bench (0.04),stairs (0.03),trash can (0.02)
+fence,window (0.36),sidewalk (0.08),tree (0.08),planter (0.07),traffic light (0.07),pole (0.07),bicycle (0.05),sign (0.03),stairs (0.02),railing (0.02)
+pole,window (0.3),traffic light (0.13),tree (0.1),sign (0.08),crosswalk (0.07),sidewalk (0.06),door (0.05),fence (0.05),bicycle (0.04),trash can (0.04)
+traffic light,sign (0.11),window (0.11),tree (0.1),crosswalk (0.08),sidewalk (0.08),door (0.05),pole (0.04),trash can (0.04),stairs (0.03),planter (0.03)
+lamp,window (0.28),door (0.17),tree (0.11),stairs (0.08),sidewalk (0.08),crosswalk (0.08),trash can (0.06),planter (0.06),pole (0.03),
+trash can,window (0.27),tree (0.15),traffic light (0.14),sign (0.07),door (0.05),sidewalk (0.05),pole (0.05),crosswalk (0.04),bench (0.04),bicycle (0.03)
+bicycle,window (0.46),traffic light (0.12),pole (0.07),fence (0.06),sidewalk (0.04),trash can (0.04),tree (0.03),sign (0.03),railing (0.03),curb (0.03)
+balcony,planter (0.38),tree (0.23),sidewalk (0.15),fence (0.08),door (0.08),,,,,
+railing,window (0.61),pole (0.09),bicycle (0.09),fence (0.09),sidewalk (0.04),curb (0.04),trash can (0.04),,,
+stairs,traffic light (0.16),window (0.14),sidewalk (0.14),tree (0.13),door (0.11),crosswalk (0.08),lamp (0.05),fence (0.03),sign (0.03),planter (0.03)
+door,tree (0.15),window (0.14),traffic light (0.14),sidewalk (0.1),crosswalk (0.09),planter (0.06),sign (0.06),stairs (0.05),pole (0.05),lamp (0.05)
+window,traffic light (0.06),sidewalk (0.06),pole (0.06),fence (0.05),bicycle (0.05),tree (0.05),sign (0.05),trash can (0.04),crosswalk (0.04),curb (0.04)
